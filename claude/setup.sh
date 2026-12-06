@@ -51,7 +51,8 @@ write_client_settings() {
   "statusLine": {
     "type": "command",
     "command": "~/.claude/statusline.sh",
-    "padding": 0
+    "padding": 0,
+    "refreshInterval": 60
   },
   "skipWorkflowUsageWarning": true,
   "tui": "fullscreen"
