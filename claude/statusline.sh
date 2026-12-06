@@ -52,12 +52,11 @@ LOCAL_SEGMENTS="$HOME/.claude/statusline.local.sh"
 # shellcheck source=/dev/null
 [[ -r $LOCAL_SEGMENTS ]] && . "$LOCAL_SEGMENTS"
 
-# Context: yellow from 50%, red at the auto-compact point. 80% is the default, but it is
-# server config, so set STATUSLINE_COMPACT_PCT in statusline.local.sh if it differs.
-: "${STATUSLINE_COMPACT_PCT:=80}"
-if   (( pct >= STATUSLINE_COMPACT_PCT )); then ctx="$red"
-elif (( pct >= 50 ));                     then ctx="$yellow"
-else                                           ctx="";      fi
+# Context: yellow from 70%, red from 90%. Since 2.1.336, used_percentage counts against
+# the auto-compact window, so 100% is the point where auto-compact runs.
+if   (( pct >= 90 )); then ctx="$red"
+elif (( pct >= 70 )); then ctx="$yellow"
+else                       ctx="";      fi
 out="${ctx}◱ ${pct}%${reset}"
 
 # 5-hour rate limit, red from 80%. Only subscriptions report it, and only after the first
