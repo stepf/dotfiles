@@ -33,44 +33,25 @@ link_skills() {
 link_skills "$CLAUDE_DIR"
 
 ### Profiles for ~/clients/<name>, picked by the claude shim
-# settings.json is a copy written once, not a link: a link would let /model there
-# change the personal file. No defaultMode and no model on purpose, so it prompts
-# in other people's code and never picks a model the account can't bill.
-write_client_settings() {
-  act write "$1"
-  if [ "$DRY_RUN" = 1 ]; then return 0; fi
-  cat > "$1" <<'JSON'
-{
-  "outputStyle": "Plain language",
-  "effortLevel": "high",
-  "theme": "auto",
-  "attribution": {
-    "commit": "",
-    "pr": ""
-  },
-  "statusLine": {
-    "type": "command",
-    "command": "~/.claude/statusline.sh",
-    "padding": 0,
-    "refreshInterval": 60
-  },
-  "hooks": {
-    "SessionStart": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/bin/sh -c 'rex __internal session-start --agent claude --feature-session-naming=false 2>/dev/null || true'",
-            "timeout": 5
-          }
-        ]
-      }
-    ]
-  },
-  "skipWorkflowUsageWarning": true,
-  "tui": "fullscreen"
-}
-JSON
+# settings.json is a copy of client-settings.json, written once, not a link: a link
+# would let /model there change a shared file. No defaultMode and no model on purpose,
+# so it prompts in other people's code and never picks a model the account can't bill.
+CLIENT_TEMPLATE="${SCRIPT_DIR}/client-settings.json"
+
+# Copies don't follow the template, so list each template key a profile lacks or sets
+# differently. Keys only in the profile are left out: sessions add those, such as plugins
+# or a model the account bills. Apply each change by hand, since a key can differ on purpose.
+report_drift() {
+  local diff
+  [ -f "$1" ] || return 0   # a dry run didn't write it
+  command -v jq >/dev/null || { warn "jq missing, can't compare $1 with the client template"; return 0; }
+  diff="$(jq -rn --slurpfile t "$CLIENT_TEMPLATE" --slurpfile p "$1" '
+    $t[0] as $t | $p[0] as $p
+    | [$t | keys[] as $k | select($t[$k] != $p[$k])
+       | if ($p | has($k)) then "\($k) (differs)" else "\($k) (missing)" end]
+    | join(", ")')"
+  if [ -n "$diff" ]; then warn "$1 differs from claude/client-settings.json: $diff"
+  else log unchanged "$1 matches claude/client-settings.json"; fi
 }
 
 for CLIENT_DIR in "$HOME"/clients/*/; do
@@ -83,7 +64,8 @@ for CLIENT_DIR in "$HOME"/clients/*/; do
   link_skills "$PROFILE"
 
   # statusLine points at ~/.claude on purpose, so statusline.local.sh applies to every profile.
-  [ -e "$PROFILE/settings.json" ] || write_client_settings "$PROFILE/settings.json"
+  [ -e "$PROFILE/settings.json" ] || run cp "$CLIENT_TEMPLATE" "$PROFILE/settings.json"
+  report_drift "$PROFILE/settings.json"
 done
 
 ### Alternate profiles <name>-2 (claude2), mirrored from their base once Claude Code created them
@@ -114,6 +96,7 @@ for ALT in "$HOME"/.claude-profiles/*-[0-9]*/; do
     [ -f "$ALT/settings.json" ] && run mv "$ALT/settings.json" "$ALT/settings.json.bak"
     run cp "$BASE/settings.json" "$ALT/settings.json"
   fi
+  report_drift "$ALT/settings.json"
 
   # Share history with the base profile; merging moves live files, so wait until no session runs.
   running=""
