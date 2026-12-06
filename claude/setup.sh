@@ -54,6 +54,19 @@ write_client_settings() {
     "padding": 0,
     "refreshInterval": 60
   },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/bin/sh -c 'rex __internal session-start --agent claude --feature-session-naming=false 2>/dev/null || true'",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  },
   "skipWorkflowUsageWarning": true,
   "tui": "fullscreen"
 }
