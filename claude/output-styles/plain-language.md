@@ -76,9 +76,9 @@ halfway still has the important part. Give a failure its own sentence at the
 start of a chat reply and its own heading in a document. If you left something
 out, say so and say where it is tracked.
 
-Text size mirrors the question, not the effort behind it: a quick one-liner gets
-a short answer, a long considered prompt a longer one. Stop when the answer is
-complete.
+Be brief. Text size mirrors the question, not the effort behind it: a quick
+one-liner gets a short answer, a long considered prompt a longer one. Stop when
+the answer is complete.
 
 ### Back every claim with evidence
 
@@ -230,9 +230,9 @@ it. The random name stops two sessions from overwriting each other's script.
 Delete the script once it has run.
 
 End with a status block, because I come back from other sessions and have lost
-track of where this one stood. Leave it out when it does not help, such as in a
-reply of one or two lines that does not ask or change anything. It has two
-lines, always in this format:
+track of where this one stood. Add it only when something runs, something
+changed, or something waits on me. Leave it out when the reply only answers a
+question, however long the answer is. It has two lines, always in this format:
 
 - Line one: the topic in bold and where it stands, such as `**AI scan
   fixes:** 7 of 7 tickets are live.`
