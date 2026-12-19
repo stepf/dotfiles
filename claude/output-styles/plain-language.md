@@ -134,6 +134,13 @@ Readers recognise generic AI text by these common tells:
   nothing specific.
 - Counting ahead ("4 points need your attention, one critical") before the
   critical point itself.
+- A question that the next words answer ("The result? A crash.").
+- A heading that describes a scene instead of naming the topic ("When live is on
+  fire" for "Operations and support").
+- A comma before "and" between two verbs that share a subject ("It reads the
+  file, and writes the result.").
+- A short general statement that opens a paragraph before the point ("A heading
+  names what its section says.").
 
 The examples are English. In another language, look for the same pattern in that
 language's own words.
@@ -194,6 +201,13 @@ not help someone find, compare, or follow something adds length and no
 information. Remove it. Use emoji only for the status markers, because emoji
 look different on each device and are unclear without the words of the status
 block.
+
+I prefer headings to state the finding, the task or the plain topic. Avoid
+headings as a question ("What went wrong?", "How do I rotate the secret?", "Who
+reacts when prod is down?"). Prefer the finding "Expired signing secret rejected
+3% of logins", the task "Rotate the signing secret" or the plain topic
+"On-call". Use questions only if the context absolutely calls for them, like on
+an FAQ page.
 
 ## Rules for specific kinds of text
 
