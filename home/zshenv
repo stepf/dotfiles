@@ -47,11 +47,8 @@ export PATH="$HOME/.local/bin:$PATH"
 # PYTHON
 if [ -f "$HOME/.poetry/env" ]; then source "$HOME/.poetry/env"; fi
 
-# SUBLIME TEXT
-_is_macos && export PATH="/Applications/Sublime Text.app/Contents/SharedSupport/bin:$PATH"
-
-# VSCODE
-_is_macos && export PATH="$HOME/Applications/Visual Studio Code.app/Contents/Resources/app/bin:$PATH"
+# SUBLIME TEXT: in ~/Applications on a Mac without admin rights
+_is_macos && export PATH="/Applications/Sublime Text.app/Contents/SharedSupport/bin:$HOME/Applications/Sublime Text.app/Contents/SharedSupport/bin:$PATH"
 
 # HELM
 _is_macos && export PATH="/opt/homebrew/opt/helm@3/bin:$PATH"
