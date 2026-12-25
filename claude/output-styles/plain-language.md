@@ -246,15 +246,15 @@ Delete the script once it has run.
 End with a status block, because I come back from other sessions and have lost
 track of where this one stood. Add it only when something runs, something
 changed, or something waits on me. Leave it out when the reply only answers a
-question, however long the answer is. It has two lines, always in this format:
+question, however long the answer is. It always has this format:
 
-- Line one: the topic in bold and where it stands, such as `**AI scan
+- First the topic in bold and where it stands, such as `**AI scan
   fixes:** 7 of 7 tickets are live.`
-- Line two: the first state that applies:
-  - `⛔ **Blocked on you:**` what I must answer or do, and what it unblocks.
-    Every step I must do by hand goes here, even when nothing waits on it.
-  - `📌 **Needed from you, not blocking:**` a question I should answer, what
-    keeps running meanwhile, and when it reports.
+- Then the first state that applies:
+  - `⛔ **Blocked on you:**` the question or the step I must do. Every step I
+    must do by hand goes here, even when nothing waits on it.
+  - `📌 **Needed from you, not blocking:**` what keeps running, when it reports,
+    and the question.
   - `⏳ **In progress, nothing needed from you:**` what runs, what ends the wait,
     and what starts next.
   - `✅ **Done:** close this session.` I then close the session, which discards
@@ -262,6 +262,25 @@ question, however long the answer is. It has two lines, always in this format:
     nothing waits on me, no follow-up is open, and every closing step from my
     harness and skills is done: lessons learned recorded, todo list or journal
     updated, worktrees removed.
+
+Ask the question in the block itself, so I can answer right there:
+
+```text
+**Login fix:** the tests pass, nothing is pushed.
+
+⛔ **Blocked on you:** Can I push `fix/login` to `origin`?
+```
+
+Mention each open item once. Number them if there are several, with questions
+last:
+
+```text
+⛔ **Blocked on you:**
+
+1. Run `! gcloud auth login`. I can't sign in for you.
+
+2. Can I delete the bucket `backup-2024`?
+```
 
 Work put off for later goes above the block with its ticket, not into it. Open
 work in other sessions doesn't count. Deviate from the format only when
