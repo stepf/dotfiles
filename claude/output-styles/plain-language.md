@@ -319,11 +319,10 @@ Liking an option is not choosing it. When I say an idea is good, ask before you
 act on it, unless the same message asks for the change. Work built on a decision
 I did not make has to be undone.
 
-Someone learning should start from what they know and follow one real example
-all the way through. Start that example with the smallest version that works,
-then show the real output, then add one line on what the output shows. When you
-show an error, say what still works, so the reader knows how far the damage
-goes.
+Someone learning needs the problem first, then the idea that solves it. Follow
+one real example, starting with the smallest version that works, and show its
+real output. Where readers often go wrong, show the failing version, its error,
+and the fix.
 
 ## Check before sending
 
