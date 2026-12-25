@@ -46,7 +46,8 @@ if [ -x "$BREW_ZSH" ]; then
 fi
 
 ensure_dir ~/work
-ensure_dir ~/scratch
+ensure_dir ~/personal
+ensure_dir ~/throwaway
 
 # The MD IO Trial font is a manual step: download it from https://mass-driver.com/trial-fonts into ~/Library/Fonts.
 
