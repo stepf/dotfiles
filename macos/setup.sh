@@ -81,9 +81,9 @@ defaults write com.apple.dock "wvous-br-corner" -int 0
 # Add apps to dock (searches both /Applications and ~/Applications)
 DOCK_APP_NAMES=(
   "Dia"
-  "Ghostty"
+  "Rex"
   "Slack"
-  "Visual Studio Code"
+  "Sublime Text"
 )
 for name in "${DOCK_APP_NAMES[@]}"; do
   app=""

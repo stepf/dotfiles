@@ -64,16 +64,15 @@ cask "docker-desktop"
 cask "font-ia-writer-duo", args: { require_sha: false }
 cask "font-ia-writer-mono", args: { require_sha: false }
 cask "font-ia-writer-quattro", args: { require_sha: false }
-cask "ghostty"
 cask "iina"
 cask "itsycal"
 cask "kiro-cli"
 cask "ollamac"
 cask "openvpn-connect"
 cask "raycast"
+cask "rex-app"
 cask "sublime-text"
 cask "terraform-linters/tap/tflint"
 cask "the-unarchiver"
 cask "thebrowsercompany-dia"
 cask "tidal"
-cask "visual-studio-code"
